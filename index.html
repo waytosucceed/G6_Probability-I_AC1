@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="icon" type="image/x-icon" href="./assets/Logo_last.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+MX:wght@100..400&display=swap" rel="stylesheet" />
+    <title>Describing Chances</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url("assets/Backgrounds.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            object-fit: cover;
+            min-height: 100vh;
+        }
+
+        #heading {
+            text-align: center;
+            background-color: whitesmoke;
+            padding: 10px 20px;
+            margin: 10px auto;
+            color: black;
+            font-size: 1.9em;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: fit-content;
+            border-radius: 10px;
+        }
+
+        .activity {
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 20px;
+            height: auto;
+        }
+
+        .sidebar {
+            width: 100px;
+            height: fit-content;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .questionButtons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .qBtn {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: #f5f5f5;
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 85%;
+            text-align: center;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .qBtn:hover {
+            background-color: #e8e8e8;
+            transform: translateY(-1px);
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .qBtn.active {
+            background-color: #f5f5f5;
+            box-shadow: none;
+            border: 3px solid #000;
+            transform: translateY(2px);
+        }
+
+        .qBtn:active {
+            box-shadow: none;
+            border: 3px solid #000;
+            transform: translateY(2px);
+        }
+
+        .mainContent {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .backGroundMainDiv {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 15px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+            flex: 1;
+        }
+
+        #backgroundImage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            opacity: 0.05;
+            z-index: 1;
+        }
+
+        .questionContent {
+            position: relative;
+            z-index: 2;
+        }
+
+        .questionText {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .middleSection {
+            display: flex;
+            gap: 2%;
+            align-items: flex-start;
+        }
+
+        .inputMiddleSection {
+            display: flex;
+            gap: 2%;
+            align-items: flex-start;
+            min-height: 300px;
+        }
+
+        .inputImageSection {
+            flex: 0 0 40%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+
+        .inputQuestionSection {
+            flex: 0 0 58%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inputQuestionText {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .inputBottomSection {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .inputFeedbackSection {
+            flex: 1;
+        }
+
+        .inputButtonSection {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .imageSection {
+            flex: 0 0 38%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .questionImg {
+            max-width: 100%;
+            max-height: 320px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .optionsSection {
+            flex: 0 0 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .middleSection:not(:has(.imageSection)) .optionsSection {
+            flex: 0 0 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .inputMiddleSection.no-image {
+            display: block;
+        }
+
+        .inputMiddleSection.no-image .inputQuestionSection {
+            flex: none;
+            width: 100%;
+        }
+
+        .optionGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .optionBtn {
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.6em;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+            position: relative;
+        }
+
+        .optionBtn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .optionBtn.correct {
+            background: #d4edda;
+            border-color: #4CAF50;
+            color: #155724;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .optionBtn.incorrect {
+            background: #f8d7da;
+            border-color: #f44336;
+            color: #721c24;
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .optionImage {
+            max-width: 280px;
+            max-height: 280px;
+            object-fit: contain;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .optionBtn.image-option {
+            min-height: 280px;
+            padding: 15px;
+        }
+
+        .optionBtn.image-option:hover {
+            background: linear-gradient(145deg, #f8f9ff, #e8e9ff);
+        }
+
+        .optionBtn.image-option.correct {
+            background: linear-gradient(145deg, #d4edda, #c3e6cb);
+        }
+
+        .optionBtn.image-option.incorrect {
+            background: linear-gradient(145deg, #f8d7da, #f1c2c7);
+        }
+
+        .inputGrid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .inputContainer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .inputLabel {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            min-width: 80px;
+        }
+
+        .answerInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        /* ── Inline input (used in both files) ── */
+        .inline-input {
+            display: inline-block;
+            width: 80px;
+            min-width: 80px;
+            padding: 2px 8px;
+            height: 42px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1.1em;
+            text-align: center;
+            margin: 2px 3px;
+            background: white;
+            transition: width 0.2s ease;
+        }
+
+        .inline-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        .inline-input.correct {
+            border-color: #4CAF50;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .inline-input.incorrect {
+            border-color: #f44336;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .answerInput:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+        }
+
+        .answerInput.correct {
+            border-color: #4CAF50;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .answerInput.incorrect {
+            border-color: #f44336;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .checkBtn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .checkBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .feedbackText {
+            font-size: 1.2em;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .nextBtn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .nextBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .finalScreen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 20px;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .activity { flex-direction: column; height: auto; }
+            .sidebar { width: 100%; max-height: 150px; margin-bottom: 20px; }
+            .questionButtons { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .qBtn { width: auto; min-width: 50px; }
+            .middleSection, .inputMiddleSection { flex-direction: column; gap: 20px; }
+            .inputImageSection, .inputQuestionSection { flex: 1 1 100%; }
+            .inputBottomSection { flex-direction: column; gap: 15px; }
+            .inputButtonSection { justify-content: center; }
+            .questionText, .inputQuestionText { font-size: 1.2em; }
+            .optionGrid { grid-template-rows: 1fr 1fr; gap: 15px; }
+            .optionBtn { font-size: 1em; padding: 15px; min-height: 100px; }
+            .optionBtn.image-option { min-height: 120px; }
+            .optionImage { max-width: 200px; max-height: 200px; }
+            .inputContainer { flex-direction: column; text-align: center; }
+            .inputLabel { min-width: auto; }
+            .inline-input { width: 60px; font-size: 1em; }
+        }
+
+        .optionGrid.three-options { grid-template-columns: 1fr 1fr; }
+        .optionGrid.one-option { grid-template-columns: 1fr; }
+        .optionGrid.has-images { grid-template-columns: 1fr 1fr; gap: 25px; }
+        .optionGrid.has-images .optionBtn { min-height: 160px; }
+        .optionGrid.has-images .optionImage { max-width: 260px; max-height: 160px; width: 100%; }
+
+        @media (max-width: 768px) {
+            .optionGrid.has-images .optionBtn { min-height: 140px; }
+        }
+
+        /* ── Fraction styles (from File 1) ── */
+        .fraction-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            vertical-align: middle;
+        }
+
+        .whole-number { font-size: 1em; }
+
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            font-size: 1em;
+        }
+
+        .numerator, .denominator { line-height: 1; padding: 2px 4px; }
+
+        .fraction-line {
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            margin: 2px 0;
+        }
+
+        .questionText .fraction-container { margin: 0 4px; }
+        .optionBtn .fraction-container { justify-content: center; }
+
+        /* ── Image option ── */
+        .imageOption {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .imageOption img {
+            max-width: 420px;
+            max-height: 420px;
+            width: 100%;
+            object-fit: contain;
+            border: 3px solid black;
+            border-radius: 12px;
+            transition: border 0.3s ease;
+            padding: 0 1%;
+        }
+
+        .imageOption.correct img { border-color: #4CAF50; }
+        .imageOption.incorrect img { border-color: #f44336; }
+        .imageOption:hover { transform: none; box-shadow: none; }
+
+        /* ── Fraction diagram styles (from File 1) ── */
+        .frac-diagram-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 0 20px 0;
+        }
+
+        .frac-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+        }
+
+        .frac-big {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 3em;
+            font-weight: bold;
+            line-height: 1;
+            min-width: 60px;
+            margin-right: 10px;
+        }
+
+        .frac-big .frac-line {
+            width: 100%;
+            height: 5px;
+            background: #222;
+            margin: 6px 0;
+            border-radius: 2px;
+        }
+
+        .frac-factor-input {
+            display: inline-block;
+            width: 60px;
+            height: 44px;
+            border: 3px solid #444;
+            border-radius: 8px;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            background: white;
+            outline: none;
+            transition: all 0.3s ease;
+            vertical-align: middle;
+        }
+
+        .frac-factor-input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.2); }
+        .frac-factor-input.correct { border-color: #4CAF50; background: #d4edda; color: #155724; }
+        .frac-factor-input.incorrect { border-color: #f44336; background: #f8d7da; color: #721c24; }
+
+        /* ── Dropdown ── */
+        .dropdown-input { font-size: 1.1em; color: #000; }
+        .dropdown-input.placeholder { font-size: 0.8em; color: #000; }
+
+        /* ── Table styles (from File 2) ── */
+        .table-question { display: flex; justify-content: center; margin-top: 20px; }
+        .custom-table { border-collapse: collapse; font-size: 1.3em; text-align: center; min-width: 300px; }
+        .custom-table th, .custom-table td { border: 2px solid #000; padding: 6px 12px; }
+        .custom-table th { background: #f3aee6; font-weight: bold; }
+        .custom-table .title { font-size: 1.4em; font-weight: bold; background: #4d62eb; color: white; }
+        .custom-table input { width: 80px; text-align: center; font-size: 1.1em; border: 2px solid #667eea; border-radius: 6px; }
+        .custom-table input.correct { background: #d4edda; border-color: #4CAF50; }
+        .custom-table input.incorrect { background: #f8d7da; border-color: #f44336; }
+        .table-title { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 15px 0; font-size: 1.6em; font-weight: bold; background: #4d62eb; color: white; padding: 8px 18px; border-radius: 10px; }
+
+        /* ── Addition / Subtraction styles (from File 2) ── */
+        .addition-wrapper { display: flex; justify-content: center; margin-top: 20px; }
+        .addition-table { border-collapse: collapse; font-size: 1.6em; text-align: center; }
+        .addition-table td { padding: 6px 10px; }
+        .addition-carry input, .addition-answer input { width: 40px; height: 40px; text-align: center; font-size: 1.2em; border: 2px solid #667eea; border-radius: 6px; }
+        .addition-number { font-weight: bold; }
+        .addition-line td { border-top: 3px solid #000; }
+        .addition-plus { font-size: 1.4em; font-weight: bold; }
+        .addition-input { width: 40px; height: 40px; text-align: center; font-size: 1.2em; border: 2px solid #667eea; border-radius: 6px; outline: none; }
+        .addition-input.correct { background: #d4edda; border-color: #4CAF50; color: #155724; }
+        .addition-input.incorrect { background: #f8d7da; border-color: #f44336; color: #721c24; }
+
+        /* ── Multiplication styles (from File 2) ── */
+        .multiply-wrapper { display: flex; justify-content: center; margin-top: 20px; }
+        .multiply-table { border-collapse: collapse; font-size: 1.6em; text-align: center; }
+        .multiply-table td { width: 45px; height: 45px; border: none; font-weight: bold; text-align: center; }
+        .multiply-operator { font-size: 1.4em; font-weight: bold; }
+        .multiply-line td { border-top: 3px solid #000; }
+        .multiply-plus { font-size: 1.4em; font-weight: bold; }
+        .multiply-result-line td { border-top: 3px solid #000; }
+
+        /* ── Division styles (from File 2) ── */
+        .division-table td { border: none !important; width: 36px; height: 40px; }
+        .division-table td.div-dec-col { width: 8px !important; min-width: 8px !important; max-width: 8px !important; padding: 0 2px !important; font-weight: bold; text-align: center; overflow: visible; }
+        .division-table .addition-input { width: 34px; height: 34px; font-size: 1em; }
+        .minus-sign { font-size: 22px; font-weight: bold; text-align: center; }
+        .division-subtract-line td { 
+    border-top: 2px solid #000 !important; 
+    border-left: none !important; 
+    border-right: none !important; 
+    border-bottom: none !important;
+    padding: 0 !important;
+    height: 2px !important;
+}
+        td.first-dividend { border-left: 2px solid #000 !important; }
+        .spacer-cell { border: none !important; }
+        .quotient-row td.quotient-start,
+        .quotient-row td.quotient-start~td { border-bottom: 3px solid #000 !important; }
+        .divisor-cell { border-bottom: 3px solid #000 !important; text-align: center; font-weight: bold; }
+
+        /* ── HCF input (from File 1) ── */
+        .frac-input-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-left: 10px;
+        }
+
+        .frac-input-box input {
+            width: 75px;
+            height: 58px;
+            border: 3px solid #444;
+            border-radius: 8px;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+            background: white;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .frac-input-box input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2); }
+        .frac-input-box input.correct { border-color: #4CAF50; background: #d4edda; color: #155724; }
+        .frac-input-box input.incorrect { border-color: #f44336; background: #f8d7da; color: #721c24; }
+        .frac-input-box .frac-input-line { width: 75px; height: 4px; background: #444; border-radius: 2px; }
+    </style>
+</head>
+
+<body>
+    <audio id="cheers"><source src="./assets/cheers.mp3" type="audio/mpeg" /></audio>
+    <audio id="points-sound" src="./assets/points.mp3"></audio>
+    <audio id="fail" src="./assets/fail.mp3"></audio>
+
+    <div class="header" style="width:auto;box-shadow:5px 5px 10px rgb(0,0,0);padding-bottom:10px;background-color:white;">
+        <img src="./assets/Logo.png" width="5%" style="float:left;margin-top:25px;text-align:left" class="img-responsive" />
+        <span><img src="./assets/header.png" width="30%" class="img-responsive" style="text-align:left" /></span>
+    </div>
+
+    <div><p id="heading">Describing Chances</p></div>
+
+    <div class="activity">
+        <div class="sidebar">
+            <div class="questionButtons" id="questionButtons"></div>
+        </div>
+        <div class="mainContent">
+            <div class="backGroundMainDiv">
+                <div id="questionContent" class="questionContent"></div>
+                <div class="finalScreen" id="finalScreen" style="display:none;">
+                    <div>
+                        <h2>🎉 Well Done!</h2>
+                        <p>You've completed all questions!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        let selectedAnswer = null;
+        let userInputs = [];
+
+
+        let data = [
+            {
+                "questionNo": "Q1",
+                "question": " State whether the following statement is true or false.<br>Rolling a 4 and rolling a 5 are equally likely on a fair 6-sided die.",
+                "options": [
+                    "True",
+                    "False"
+                ],
+                "correct": 0
+            },
+            {
+                "questionNo": "Q2",
+                "question": "State whether the following statement is true or false.<br>There is an even chance of rolling a multiple of 3 on a fair 6-sided die.",
+                "options": [
+                    "True",
+                    "False"
+                ],
+                "correct": 1
+            },
+            {
+                "questionNo": "Q3",
+                "question": "State whether the following statement is true or false.<br>Rolling an odd number has an even chance on a fair 6-sided die.",
+                "options": [
+                    "True",
+                    "False"
+                ],
+                "correct": 0
+            },
+            {
+                "questionNo": "Q4",
+                "question": "What is the likelihood that you are more than 3 years old?",
+                "options": [
+                    "Impossible",
+                    "Unlikely",
+                    "Likely",
+                    "Certain"
+                ],
+                "correct": 3
+            },
+            {
+                "questionNo": "Q5",
+                "question": "If a fair 6-sided die is thrown, what is the likelihood of getting a 0?",
+                "options": [
+                    "Unlikely",
+                    "Even chance",
+                    "Certain",
+                    "Impossible"
+                ],
+                "correct": 3
+            },
+            {
+                "questionNo": "Q6",
+                "question": "What is the chance that a card chosen from a 5-card deck is not a 3, if there is only one 3 in the deck?",
+                "options": [
+                    "Impossible",
+                    "Likely",
+                    "Certain",
+                    "Unlikely"
+                ],
+
+                "correct": 1
+            },
+            {
+                "questionNo": "Q7",
+                "question": "Which of these events has an even chance?",
+                "options": [
+                    "Rolling an odd number on a fair die",
+                    "Tossing a head on a fair coin",
+                    "Rolling a number > 3 on a fair die",
+                    "All of these"
+                ],
+                "correct": 3,
+
+            },
+            {
+                "questionNo": "Q8",
+                "question": "Which event is certain?",
+                "options": [
+                    "Rolling a 6 on a fair die",
+                    "Tossing a tail on a fair coin",
+                    "Getting a number less than 7 on a fair die",
+                    "All of these"
+                ],
+                "correct": 2,
+
+            },
+            {
+                "questionNo": "Q9",
+                "question": "Arrange the following events from least to most likely when rolling a fair 6-sided die:<br>a. The number will be even<br>b. The number will be greater than 4<br>c. The number will be less than 6",
+                "options": [
+                    "a → b → c",
+                    "b → a → c",
+                    "c → b → a",
+                    "b → c → a"
+                ],
+                "correct": 1,
+
+            },
+            {
+                "questionNo": "Q10",
+                "question": "Order the following events from most to least likely when randomly selecting a card from a standard 52-card deck:<br>a. The card will be a 2<br>b. The card will be a 6 or a 7<br>c. The card will be greater than a 3",
+                "options": [
+                    "a → b → c",
+                    "c → a → b",
+                    "c → b → a",
+                    "b → c → a"
+                ],
+                "correct": 2,
+            },
+            {
+                "questionNo": "Q11",
+                "question": "Order the following events from least to most likely:<br>a. You will win an Olympic medal<br>b. It will rain later today<br>c. You will have a meal today",
+                "options": [
+                    "b → a → c",
+                    "c → a → b",
+                    "a → c → b",
+                    "a → b → c"
+                ],
+                "correct": 3,
+            },
+            {
+                "questionNo": "Q12",
+                "question": "Match each event (1–4) with the correct likelihood (A–D):<br>1. Selecting an ace from a fair deck of 52 cards<br>2. Rolling a number other than 6 on a fair 6-sided die<br>3. Rolling a number greater than 8 on a fair 6-sided die<br>4. Tossing a coin and landing heads up <br><br>A. Likely; B. Unlikely; C. Impossible; D. Even chance",
+                "options": [
+                    "1 → B, 2 → A, 3 → C, 4 → D",
+                    "1 → D, 2 → B, 3 → A, 4 → C",
+                    "1 → B, 2 → C, 3 → A, 4 → D",
+                    "1 → B, 2 → B, 3 → D, 4 → C"
+                ],
+                "correct": 0
+            },
+            {
+                "questionNo": "Q13",
+                "question": "Match each spinner to its description: <br>1. Red is twice as likely as blue<br>2. All colors equally likely<br>3. Blue is unlikely",
+                "options": [
+                    "a → 3, b → 2, c → 1",
+                    "a → 1, b → 3, c → 2",
+                    "a → 2, b → 3, c → 1",
+                    "a → 3, b → 1, c → 2"
+                ],
+                "image": "./assets/1.png",
+                "correct": 0
+            },
+            {
+                "questionNo": "Q14",
+                "question": "Which spinner shows that it is less likely to land on red?",
+                "options": [
+                    "Spinner A",
+                    "Spinner B",
+                    "Spinner C",
+                    "None of the above"
+                ],
+                "image": "./assets/2.png",
+                "correct": 2
+            },
+            {
+                "questionNo": "Q15",
+                "question": "A bag contains 10 marbles: <ul><li>6 green marbles</li> <li> 3 yellow marbles</li> <li> and 1 red marble</li>  If you pick one without looking, what is the chance of picking a green marble?",
+                "options": [
+                    "Certain",
+                    "Unlikely",
+                    "Even chance",
+                    "Likely"
+                ],
+                "correct": 3
+            },
+            {
+                "questionNo": "Q16",
+                "question": "Which jar shows that it is unlikely to pick a red marble?",
+                "options": [
+                    "Jar A",
+                    "Jar B",
+                    "Jar C",
+                    "All jars give an even chance"
+                ],
+                "image": "./assets/3.png",
+                "correct": 1
+            },
+            {
+                "questionNo": "Q17",
+                "question": "A jar contains red, blue, and green marbles.<BR>The probability scale below shows the chance of drawing each marble color:<BR>Which marble color is linked to c?",
+                "options": [
+                    "Red",
+                    "Blue",
+                    "Green",
+                    "None of these"
+                ],
+                "image": "./assets/4.png",
+                "correct": 1
+            },
+            {
+                "questionNo": "Q18",
+                "question": "A jar contains red, blue, and green marbles. The probability scale below shows the chance of drawing each marble color. Which marble color is linked to a?",
+                "options": [
+                    "Red",
+                    "Blue",
+                    "Green",
+                    "None of these"
+                ],
+                "image": "./assets/5.png",
+                "correct": 2
+            },
+            {
+                "questionNo": "Q19",
+                "question": "Look at the chance scale below:<br><img width='50%' src='./assets/6.png'><br>The chance of any event lies somewhere on this scale. Based on this scale, the word that best describes an event that is guaranteed to happen is _____.",
+                "input": [""],
+                "correct": ["certain"],
+            },
+            {
+                "questionNo": "Q20",
+                "question": " Look at the chance scale below:<br><img width='50%' src='./assets/6.png'><br>The chance of any event lies somewhere on this scale. Answer the following question using this scale.<br>An event that has a 50% chance to happen is said to have an _____.",
+                "input": [
+                    ""
+                ],
+                "correct": ["even chance"]
+            },
+            {
+                "questionNo": "Q21",
+                "question": "A rare event is considered _____.",
+                "input": [
+                    ""
+                ],
+                "correct": ["unlikely"]
+            },
+            {
+                "questionNo": "Q22",
+                "question": "An event that will never occur is called _____.",
+                "input": [
+                    ""
+                ],
+                "correct": ["impossible"]
+            },
+            {
+                "questionNo": "Q23",
+                "question": "A spinner shows even chance when the section for an event covers _____% of the total area.",
+                "input": [
+                    ""
+                ],
+                "correct": ["50"]
+            },
+            {
+                "questionNo": "Q24",
+                "question": "An outcome is called unlikely when its section covers more than _____% but less than  _____% of the spinner.",
+                "input": [
+                    "",""
+                ],
+                "correct": ["0", 
+                "50"]
+            },
+            {
+                "questionNo": "Q25",
+                "question": "An outcome is considered likely if its section occupies more than _____% of the spinner's area.",
+                "input": [
+                    ""
+                ],
+                "correct": ["50"]
+            }
+        ]
+
+
+        // ═══════════════════════════════════════════════════════════════════
+        // HELPERS
+        // ═══════════════════════════════════════════════════════════════════
+
+        function processQuestionContent(questionContent) {
+            if (typeof questionContent === 'string') return questionContent;
+            if (Array.isArray(questionContent)) {
+                return questionContent.map(item => {
+                    if (typeof item === 'string') return item;
+                    else if (item.fraction) return renderFraction(item.fraction);
+                    return '';
+                }).join('');
+            }
+            return questionContent;
+        }
+
+        function renderFraction(fractionObj) {
+            const { whole, numerator, denominator } = fractionObj;
+            let html = '<span class="fraction-container">';
+            if (whole && whole > 0) html += `<span class="whole-number">${whole}</span>`;
+            if (numerator && denominator) {
+                html += `<span class="fraction">
+                    <span class="numerator">${numerator}</span>
+                    <span class="fraction-line"></span>
+                    <span class="denominator">${denominator}</span>
+                </span>`;
+            }
+            html += '</span>';
+            return html;
+        }
+
+        // ── Style an input box by id (used for diagram SVG inputs) ──
+        function styleInputBox(elId, isCorrect) {
+            const color = isCorrect ? '#4CAF50' : '#f44336';
+            const bg    = isCorrect ? '#d4edda' : '#f8d7da';
+            const txt   = isCorrect ? '#155724' : '#721c24';
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.style.background = bg;
+            el.style.color = txt;
+            const fo = el.closest('foreignObject');
+            if (fo) {
+                let prev = fo.previousElementSibling;
+                while (prev) {
+                    if (prev.tagName.toLowerCase() === 'rect') {
+                        prev.setAttribute('stroke', color);
+                        prev.setAttribute('fill', bg);
+                        break;
+                    }
+                    prev = prev.previousElementSibling;
+                }
+            } else {
+                el.style.borderColor = color;
+            }
+        }
+
+        // ── Auto-resize inline inputs ──
+        function autoResizeInlineInputs() {
+            document.querySelectorAll('.inline-input').forEach(input => {
+                if (input.tagName === 'SELECT') return;
+                input.addEventListener('input', function () {
+                    const span = document.createElement('span');
+                    span.style.cssText = `font-size:${getComputedStyle(this).fontSize};font-family:${getComputedStyle(this).fontFamily};visibility:hidden;position:absolute;white-space:pre;padding:0 8px;`;
+                    span.textContent = this.value || '';
+                    document.body.appendChild(span);
+                    this.style.width = Math.max(80, span.offsetWidth + 20) + 'px';
+                    document.body.removeChild(span);
+                });
+            });
+        }
+
+        function updateDropdownPlaceholderStyle() {
+            document.querySelectorAll(".dropdown-input").forEach(select => {
+                select.classList.toggle("placeholder", select.value === "");
+                select.addEventListener("change", () => {
+                    select.classList.toggle("placeholder", select.value === "");
+                });
+            });
+        }
+
+
+        // ═══════════════════════════════════════════════════════════════════
+// FRACTION-TO-PERCENT BUILDER — Pure SVG, fully responsive
+// ═══════════════════════════════════════════════════════════════════
+
+function buildFractionToPercentHTML(q) {
+    const expression = q.expression || [];
+    const arrows = q.arrows || [];
+    const slots = q.slots || {};  // { inputId: slotIndex } for correct[] mapping
+    let slotCounter = 0;
+
+    // ── Layout constants ──
+    const SVG_H = 160;          // total SVG height
+    const LINE_Y = 85;          // vertical center (fraction line y)
+    const NUM_Y = 48;           // numerator top-y
+    const DEN_Y = 98;           // denominator top-y
+    const BOX_W = 65, BOX_H = 42;
+    const TEXT_Y = LINE_Y + 8;  // baseline for inline text
+    const FONT = 26;
+    const FRAC_FONT = 22;
+
+    let svgElements = '';
+    let foreignObjects = '';
+    let markerDefs = '';
+    let arrowPaths = '';
+    let currentX = 10;
+
+    // Track input box center positions for arrow drawing
+    const inputPositions = {}; // id -> { cx, cy_top, cy_bot, x, y, w, h }
+
+    // ── PASS 1: measure and render expression ──
+    expression.forEach((item, idx) => {
+
+        if (item.type === 'text') {
+            const txt = item.value;
+            // approximate width: each char ~FONT*0.6
+            const approxW = txt.length * FONT * 0.55;
+            svgElements += `<text x="${currentX}" y="${TEXT_Y}" font-size="${FONT}" font-weight="bold" fill="#222">${txt}</text>`;
+            currentX += approxW;
+        }
+
+        else if (item.type === 'mixed-fraction') {
+            // whole number + fraction side by side
+            const wholeW = FRAC_FONT * 0.8;
+            svgElements += `<text x="${currentX}" y="${TEXT_Y}" font-size="${FRAC_FONT}" font-weight="bold" fill="#222">${item.whole}</text>`;
+            currentX += wholeW + 4;
+            // fraction part
+            const fw = 28;
+            svgElements += `<text x="${currentX + fw/2}" y="${NUM_Y + FRAC_FONT - 4}" text-anchor="middle" font-size="${FRAC_FONT}" font-weight="bold" fill="#222">${item.numerator}</text>`;
+            svgElements += `<line x1="${currentX - 2}" y1="${LINE_Y}" x2="${currentX + fw + 2}" y2="${LINE_Y}" stroke="#111" stroke-width="3"/>`;
+            svgElements += `<text x="${currentX + fw/2}" y="${DEN_Y + FRAC_FONT - 4}" text-anchor="middle" font-size="${FRAC_FONT}" font-weight="bold" fill="#222">${item.denominator}</text>`;
+            currentX += fw + 8;
+        }
+
+        else if (item.type === 'fraction') {
+            const isInputNum = item.numerator && item.numerator.startsWith('input_');
+            const isInputDen = item.denominator && item.denominator.startsWith('input_');
+            const fw = isInputNum || isInputDen ? BOX_W : Math.max(28, Math.max(String(item.numerator).length, String(item.denominator).length) * FRAC_FONT * 0.65);
+
+            if (isInputNum) {
+                const id = item.numerator;
+                const bx = currentX, by = NUM_Y - 2;
+                inputPositions[id] = { cx: bx + fw/2, cy_top: by, cy_bot: by + BOX_H, x: bx, y: by, w: fw, h: BOX_H };
+                svgElements += `<rect x="${bx}" y="${by}" width="${fw}" height="${BOX_H}" rx="7" fill="white" stroke="#444" stroke-width="2.5"/>`;
+                foreignObjects += `<foreignObject x="${bx}" y="${by}" width="${fw}" height="${BOX_H}">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="width:${fw}px;height:${BOX_H}px;display:flex;align-items:center;justify-content:center;">
+                        <input type="text" id="${id}" class="ftp-input" autocomplete="off"
+                            style="width:${fw-8}px;height:${BOX_H-8}px;border:none;outline:none;font-size:${FRAC_FONT}px;font-weight:bold;text-align:center;background:transparent;"/>
+                    </div>
+                </foreignObject>`;
+            } else {
+                svgElements += `<text x="${currentX + fw/2}" y="${NUM_Y + FRAC_FONT - 4}" text-anchor="middle" font-size="${FRAC_FONT}" font-weight="bold" fill="#222">${item.numerator}</text>`;
+            }
+
+            svgElements += `<line x1="${currentX - 2}" y1="${LINE_Y}" x2="${currentX + fw + 2}" y2="${LINE_Y}" stroke="#111" stroke-width="3"/>`;
+
+            if (isInputDen) {
+                const id = item.denominator;
+                const bx = currentX, by = DEN_Y - 2;
+                inputPositions[id] = { cx: bx + fw/2, cy_top: by, cy_bot: by + BOX_H, x: bx, y: by, w: fw, h: BOX_H };
+                svgElements += `<rect x="${bx}" y="${by}" width="${fw}" height="${BOX_H}" rx="7" fill="white" stroke="#444" stroke-width="2.5"/>`;
+                foreignObjects += `<foreignObject x="${bx}" y="${by}" width="${fw}" height="${BOX_H}">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="width:${fw}px;height:${BOX_H}px;display:flex;align-items:center;justify-content:center;">
+                        <input type="text" id="${id}" class="ftp-input" autocomplete="off"
+                            style="width:${fw-8}px;height:${BOX_H-8}px;border:none;outline:none;font-size:${FRAC_FONT}px;font-weight:bold;text-align:center;background:transparent;"/>
+                    </div>
+                </foreignObject>`;
+            } else {
+                svgElements += `<text x="${currentX + fw/2}" y="${DEN_Y + FRAC_FONT - 4}" text-anchor="middle" font-size="${FRAC_FONT}" font-weight="bold" fill="#222">${item.denominator}</text>`;
+            }
+
+            currentX += fw + 8;
+        }
+
+        else if (item.type === 'input') {
+            const id = item.id;
+            const bx = currentX;
+            const by = LINE_Y - BOX_H / 2;
+            inputPositions[id] = { cx: bx + BOX_W/2, cy_top: by, cy_bot: by + BOX_H, x: bx, y: by, w: BOX_W, h: BOX_H };
+            svgElements += `<rect x="${bx}" y="${by}" width="${BOX_W}" height="${BOX_H}" rx="7" fill="white" stroke="#444" stroke-width="2.5"/>`;
+            foreignObjects += `<foreignObject x="${bx}" y="${by}" width="${BOX_W}" height="${BOX_H}">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="width:${BOX_W}px;height:${BOX_H}px;display:flex;align-items:center;justify-content:center;">
+                    <input type="text" id="${id}" class="ftp-input" autocomplete="off"
+                        style="width:${BOX_W-8}px;height:${BOX_H-8}px;border:none;outline:none;font-size:${FRAC_FONT}px;font-weight:bold;text-align:center;background:transparent;"/>
+                </div>
+            </foreignObject>`;
+            currentX += BOX_W + 8;
+        }
+    });
+
+    const totalW = currentX + 10;
+
+    // ── PASS 2: build arrows ──
+    arrows.forEach(a => {
+        const fromPos = inputPositions[a.fromId];
+        const toPos   = inputPositions[a.toId] || inputPositions[a.fromId];
+        if (!fromPos) return;
+
+        // marker def
+        markerDefs += `<marker id="ftp-marker-${a.id}" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+            <path d="M0,0 L0,7 L10,3.5 z" fill="#333"/>
+        </marker>`;
+
+        const cx = fromPos.cx;  // horizontal center of the from-box
+
+        if (a.direction === 'top') {
+            // Arrow: starts from top of fromBox, curves up, comes back down to top of toBox
+            const startX = fromPos.x + 4;
+            const startY = fromPos.cy_top;
+            const endX   = (toPos.x + toPos.w) - 4;
+            const endY   = toPos.cy_top;
+            const midX   = (startX + endX) / 2;
+            const midY   = startY - 55;  // how high arc goes
+
+            arrowPaths += `<path d="M ${startX} ${startY} Q ${midX} ${midY} ${endX} ${endY}"
+                stroke="#333" stroke-width="2.5" fill="none"
+                marker-end="url(#ftp-marker-${a.id})"/>`;
+
+            // label box above arc midpoint
+            const labelX = midX - 22;
+            const labelY = midY - 38;
+
+            if (a.labelValue && a.labelValue !== '') {
+                // fixed label
+                arrowPaths += `<rect x="${labelX}" y="${labelY}" width="44" height="30" rx="6" fill="white" stroke="#444" stroke-width="2.5"/>`;
+                arrowPaths += `<text x="${labelX+22}" y="${labelY+20}" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">${a.labelValue}</text>`;
+                arrowPaths += `<text x="${labelX-6}" y="${labelY+20}" text-anchor="end" font-size="15" font-weight="bold" fill="#444">${a.op||'×'}</text>`;
+            } else if (a.labelInputId) {
+                // input label
+                arrowPaths += `<rect x="${labelX}" y="${labelY}" width="44" height="30" rx="6" fill="white" stroke="#444" stroke-width="2.5"/>`;
+                arrowPaths += `<text x="${labelX-6}" y="${labelY+20}" text-anchor="end" font-size="15" font-weight="bold" fill="#444">${a.op||'×'}</text>`;
+                foreignObjects += `<foreignObject x="${labelX}" y="${labelY}" width="44" height="30">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="width:44px;height:30px;display:flex;align-items:center;justify-content:center;">
+                        <input type="text" id="${a.labelInputId}" class="ftp-input" autocomplete="off"
+                            style="width:36px;height:24px;border:none;outline:none;font-size:17px;font-weight:bold;text-align:center;background:transparent;"/>
+                    </div>
+                </foreignObject>`;
+            }
+        }
+
+        else if (a.direction === 'bottom') {
+            const startX = fromPos.x + 4;
+            const startY = fromPos.cy_bot;
+            const endX   = (toPos.x + toPos.w) - 4;
+            const endY   = toPos.cy_bot;
+            const midX   = (startX + endX) / 2;
+            const midY   = startY + 55;
+
+            arrowPaths += `<path d="M ${startX} ${startY} Q ${midX} ${midY} ${endX} ${endY}"
+                stroke="#333" stroke-width="2.5" fill="none"
+                marker-end="url(#ftp-marker-${a.id})"/>`;
+
+            const labelX = midX - 22;
+            const labelY = midY + 8;
+
+            if (a.labelValue && a.labelValue !== '') {
+                arrowPaths += `<rect x="${labelX}" y="${labelY}" width="44" height="30" rx="6" fill="white" stroke="#444" stroke-width="2.5"/>`;
+                arrowPaths += `<text x="${labelX+22}" y="${labelY+20}" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">${a.labelValue}</text>`;
+                arrowPaths += `<text x="${labelX-6}" y="${labelY+20}" text-anchor="end" font-size="15" font-weight="bold" fill="#444">${a.op||'×'}</text>`;
+            } else if (a.labelInputId) {
+                arrowPaths += `<rect x="${labelX}" y="${labelY}" width="44" height="30" rx="6" fill="white" stroke="#444" stroke-width="2.5"/>`;
+                arrowPaths += `<text x="${labelX-6}" y="${labelY+20}" text-anchor="end" font-size="15" font-weight="bold" fill="#444">${a.op||'×'}</text>`;
+                foreignObjects += `<foreignObject x="${labelX}" y="${labelY}" width="44" height="30">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="width:44px;height:30px;display:flex;align-items:center;justify-content:center;">
+                        <input type="text" id="${a.labelInputId}" class="ftp-input" autocomplete="off"
+                            style="width:36px;height:24px;border:none;outline:none;font-size:17px;font-weight:bold;text-align:center;background:transparent;"/>
+                    </div>
+                </foreignObject>`;
+            }
+        }
+    });
+
+    // ── Final SVG viewBox: enough height for arrows above/below ──
+    const VB_TOP = -80;   // space above for top arrows
+    const VB_BOT = SVG_H + 80;  // space below for bottom arrows
+    const VB_H = VB_BOT - VB_TOP;
+
+    return `
+    <div style="display:flex;justify-content:center;align-items:center;width:100%;overflow-x:auto;padding:10px 0;">
+        <svg viewBox="0 ${VB_TOP} ${totalW} ${VB_H}"
+             style="width:100%;max-width:${totalW}px;overflow:visible;"
+             xmlns="http://www.w3.org/2000/svg">
+            <defs>${markerDefs}</defs>
+            ${svgElements}
+            ${arrowPaths}
+            ${foreignObjects}
+        </svg>
+    </div>`;
+}
+
+
+function handleFractionToPercentCheck() {
+    const q = data[currentIndex];
+    const feedback = document.getElementById('feedbackText');
+    const nextBtn = document.getElementById('nextBtn');
+    const checkBtn = document.querySelector('.checkBtn');
+    const pointSound = document.getElementById("points-sound");
+    const failSound = document.getElementById("fail");
+
+    const allInputIds = [];
+    (q.expression || []).forEach(item => {
+        if (item.type === 'input') allInputIds.push(item.id);
+        if (item.type === 'fraction') {
+            if (item.numerator && item.numerator.startsWith('input_')) allInputIds.push(item.numerator);
+            if (item.denominator && item.denominator.startsWith('input_')) allInputIds.push(item.denominator);
+        }
+    });
+    (q.arrows || []).forEach(a => { if (a.labelInputId) allInputIds.push(a.labelInputId); });
+
+    let allCorrect = true;
+    allInputIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const accepted = Array.isArray(q.correct[i]) ? q.correct[i] : [q.correct[i]];
+const ok = accepted.map(v => String(v).trim().toLowerCase()).includes(el.value.trim().toLowerCase());
+        el.style.borderColor = ok ? '#4CAF50' : '#f44336';
+        el.style.background  = ok ? '#d4edda' : '#f8d7da';
+        el.style.color       = ok ? '#155724' : '#721c24';
+        if (!ok) allCorrect = false;
+    });
+
+    // check extra inputs if present
+if (q.extraInputs) {
+    q.extraInputs.inputs.forEach((_, i) => {
+        const el = document.getElementById(`extra_${i}`);
+        if (!el) return;
+        const accepted = Array.isArray(q.extraInputs.correct[i]) ? q.extraInputs.correct[i] : [q.extraInputs.correct[i]];
+        const ok = accepted.map(v => String(v).trim().toLowerCase()).includes(el.value.trim().toLowerCase());
+        el.classList.toggle("correct", ok);
+        el.classList.toggle("incorrect", !ok);
+        if (!ok) allCorrect = false;
+    });
+}
+
+if (allCorrect) {
+    pointSound.currentTime = 0; pointSound.play();
+    feedback.innerHTML = "✅ Correct! Well done!"; feedback.style.color = "#4CAF50";
+    answers.forEach((_, i) => { const el = document.getElementById(`div_${i}`); if (el) el.disabled = true; });
+    const ql = document.getElementById("quotient_label_input"); if (ql) ql.disabled = true;
+    if (q.extraInputs) {
+        q.extraInputs.inputs.forEach((_, i) => { const el = document.getElementById(`extra_${i}`); if (el) el.disabled = true; });
+    }
+    checkBtn.style.display = "none"; nextBtn.style.display = "block";
+    nextBtn.innerText = currentIndex + 1 < data.length ? "Next" : "Finish";
+} else {
+    failSound.currentTime = 0; failSound.play();
+    feedback.innerHTML = "❌ Try again!"; feedback.style.color = "#f44336";
+}
+}
+        // ═══════════════════════════════════════════════════════════════════
+        // FRACTION DIAGRAM BUILDER (from File 1)
+        // ═══════════════════════════════════════════════════════════════════
+        function buildDiagramHTML(d) {
+            const op = d.op || '×';
+            const aid = d.arrowId;
+            let slotIdx = 0;
+            const slots = d.slots || [];
+
+            function slot(value, id, tx, ty, anchor, fontSize, rx, ry, rw, rh, iw, ih) {
+                if (value !== '') {
+                    return `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${fontSize}" font-weight="bold" fill="#111">${value}</text>`;
+                } else {
+                    const sid = slots[slotIdx++] || id;
+                    return `
+                    <rect id="rect-${sid}" x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="8" ry="8" fill="white" stroke="#444" stroke-width="3"/>
+                    <foreignObject x="${rx}" y="${ry}" width="${rw}" height="${rh}">
+                      <div xmlns="http://www.w3.org/1999/xhtml" style="width:${rw}px;height:${rh}px;display:flex;align-items:center;justify-content:center;">
+                        <input type="text" id="${sid}" autocomplete="off"
+                          style="width:${iw}px;height:${ih}px;border:none;outline:none;font-size:${fontSize}px;font-weight:bold;text-align:center;background:transparent;"/>
+                      </div>
+                    </foreignObject>`;
+                }
+            }
+
+            function labelSlot(value, fallbackId, tx, ty, anchor, rx, ry) {
+                if (value !== '') {
+                    return `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="20" font-weight="bold" fill="#222">${op} ${value}</text>`;
+                } else {
+                    const sid = slots[slotIdx++] || fallbackId;
+                    const opX  = 202;
+                    const boxX = 207;
+                    return `
+                    <text x="${opX}" y="${ty}" text-anchor="end" font-size="22" font-weight="bold" fill="#222">${op}</text>
+                    <rect id="rect-${sid}" x="${boxX}" y="${ry}" width="65" height="42" rx="7" ry="7" fill="white" stroke="#444" stroke-width="3"/>
+                    <foreignObject x="${boxX}" y="${ry}" width="65" height="42">
+                      <div xmlns="http://www.w3.org/1999/xhtml" style="width:65px;height:42px;display:flex;align-items:center;justify-content:center;">
+                        <input type="text" id="${sid}" autocomplete="off"
+                          style="width:55px;height:34px;border:none;outline:none;font-size:22px;font-weight:bold;text-align:center;background:transparent;"/>
+                      </div>
+                    </foreignObject>`;
+                }
+            }
+
+            // Slot consumption order: fracNum → fracDen → topLabel → botLabel → resNum → resDen
+            const fracNumSVG = slot(d.fracNum,  'fn',  58,  85, 'middle', 62,  12, 38, 80, 60, 70, 48);
+            const fracDenSVG = slot(d.fracDen,  'fd',  58, 170, 'middle', 62,  12,125, 80, 60, 70, 48);
+            const topSVG     = labelSlot(d.topLabel, 'tl', 245, 22, 'middle', 180,  2);
+            const botSVG     = labelSlot(d.botLabel, 'bl', 245,218, 'middle', 180,198);
+            const resNumSVG  = slot(d.resNum,   'rn', 432,  85, 'middle', 62, 390, 38, 80, 60, 70, 48);
+            const resDenSVG  = slot(d.resDen,   'rd', 432, 170, 'middle', 62, 390,116, 80, 60, 70, 48);
+
+            return `
+            <div style="display:flex;justify-content:center;align-items:center;">
+              <svg width="520" height="230" viewBox="0 0 520 230" style="overflow:visible;max-width:100%;">
+                <defs>
+                  <marker id="atop-${aid}" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+                    <path d="M0,0 L0,7 L10,3.5 z" fill="#333"/>
+                  </marker>
+                  <marker id="abot-${aid}" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+                    <path d="M0,0 L0,7 L10,3.5 z" fill="#333"/>
+                  </marker>
+                </defs>
+                ${fracNumSVG}
+                <line x1="12" y1="103" x2="104" y2="103" stroke="#111" stroke-width="5"/>
+                ${fracDenSVG}
+                <text x="245" y="128" text-anchor="middle" font-size="52" font-weight="bold" fill="#222">=</text>
+                ${topSVG}
+                <path d="M 108 78 Q 255 28 388 78" stroke="#333" stroke-width="2.8" fill="none" marker-end="url(#atop-${aid})"/>
+                <path d="M 108 155 Q 255 205 388 155" stroke="#333" stroke-width="2.8" fill="none" marker-end="url(#abot-${aid})"/>
+                ${botSVG}
+                ${resNumSVG}
+                <line x1="390" y1="108" x2="475" y2="108" stroke="#444" stroke-width="4"/>
+                ${resDenSVG}
+              </svg>
+            </div>`;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        // RENDER BUTTONS
+        // ═══════════════════════════════════════════════════════════════════
+        window.onload = () => { renderButtons(); renderQuestion(); };
+
+        function renderButtons() {
+            const container = document.getElementById('questionButtons');
+            container.innerHTML = '';
+            data.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = item.questionNo;
+                btn.className = 'qBtn' + (index === currentIndex ? ' active' : '');
+                btn.onclick = () => { currentIndex = index; selectedAnswer = null; userInputs = []; renderQuestion(); };
+                container.appendChild(btn);
+            });
+            setTimeout(() => {
+                const activeBtn = container.querySelector('.qBtn.active');
+                if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }, 100);
+        }
+
+
+        // ═══════════════════════════════════════════════════════════════════
+// CHAIN FRACTION BUILDER (3 fractions with curved arrows)
+// ═══════════════════════════════════════════════════════════════════
+function buildChainFractionHTML(d) {
+    const slots = d.slots || [];
+    let slotIdx = 0;
+    const aid = d.arrowId;
+
+    function fracSlot(value, rx, ry, rw, rh) {
+        if (value !== '') {
+            return `<text x="${rx + rw/2}" y="${ry + rh/2 + 8}" text-anchor="middle" font-size="26" font-weight="bold" fill="#111">${value}</text>`;
+        }
+        const sid = slots[slotIdx++];
+        return `
+        <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="8" ry="8" fill="white" stroke="#444" stroke-width="3"/>
+        <foreignObject x="${rx}" y="${ry}" width="${rw}" height="${rh}">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="width:${rw}px;height:${rh}px;display:flex;align-items:center;justify-content:center;">
+            <input type="text" id="${sid}" autocomplete="off"
+              style="width:${rw-10}px;height:${rh-10}px;border:none;outline:none;font-size:22px;font-weight:bold;text-align:center;background:transparent;"/>
+          </div>
+        </foreignObject>`;
+    }
+
+    function labelBox(value, lx, ly) {
+        if (value !== '') {
+            return `<rect x="${lx}" y="${ly}" width="44" height="32" rx="6" fill="white" stroke="#444" stroke-width="2.5"/>
+                    <text x="${lx+22}" y="${ly+21}" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">${value}</text>`;
+        }
+        const sid = slots[slotIdx++];
+        return `
+        <rect x="${lx}" y="${ly}" width="44" height="32" rx="6" fill="white" stroke="#444" stroke-width="2.5"/>
+        <foreignObject x="${lx}" y="${ly}" width="44" height="32">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="width:44px;height:32px;display:flex;align-items:center;justify-content:center;">
+            <input type="text" id="${sid}" autocomplete="off"
+              style="width:36px;height:26px;border:none;outline:none;font-size:18px;font-weight:bold;text-align:center;background:transparent;"/>
+          </div>
+        </foreignObject>`;
+    }
+
+    const fracs = d.fractions || [];
+    const W = 620, H = 220;
+    const bw = 80, bh = 54;
+    const lineY = 96;
+    const fy_num = 30, fy_den = 112;
+
+    const f1x = 20, f2x = 220, f3x = 470;
+    const arr1MidX = (f1x + bw + f2x) / 2;
+
+    // Fraction boxes
+    const f1n = fracSlot(fracs[0]?.numerator   ?? '', f1x, fy_num, bw, bh);
+    const f1d = fracSlot(fracs[0]?.denominator ?? '', f1x, fy_den, bw, bh);
+    const f2n = fracSlot(fracs[1]?.numerator   ?? '', f2x, fy_num, bw, bh);
+    const f2d = fracSlot(fracs[1]?.denominator ?? '', f2x, fy_den, bw, bh);
+
+    // ── FIX: top label moved up to -28 (above arrow), bottom label stays near bottom ──
+    const topLabel = labelBox(d.label1Top ?? '', arr1MidX - 22, -10);
+    const botLabel = labelBox(d.label1Bot ?? '', arr1MidX - 22, H - 36);
+
+    // Simplest fraction (3rd) ya endBox
+let f3n, f3d, f3line = `<line x1="${f3x}" y1="${lineY}" x2="${f3x+bw}" y2="${lineY}" stroke="#111" stroke-width="5"/>`;
+if (d.endBox) {
+    const sid = slots[slotIdx++];
+    const by = lineY - bh/2;
+    f3n = `
+    <rect x="${f3x}" y="${by}" width="${bw}" height="${bh}" rx="8" ry="8" fill="white" stroke="#444" stroke-width="3"/>
+    <foreignObject x="${f3x}" y="${by}" width="${bw}" height="${bh}">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:${bw}px;height:${bh}px;display:flex;align-items:center;justify-content:center;">
+        <input type="text" id="${sid}" autocomplete="off"
+          style="width:${bw-10}px;height:${bh-10}px;border:none;outline:none;font-size:22px;font-weight:bold;text-align:center;background:transparent;"/>
+      </div>
+    </foreignObject>
+    <text x="${f3x+bw+8}" y="${lineY+10}" font-size="26" font-weight="bold" fill="#111">${d.endBox.suffix}</text>`;
+    f3d = '';
+    f3line = '';
+} else {
+    const sf = d.simplest || {};
+    f3n = fracSlot(sf.numerator ?? '', f3x, fy_num, bw, bh);
+    f3d = fracSlot(sf.denominator ?? '', f3x, fy_den, bw, bh);
+}
+
+    return `
+    <div style="display:flex;justify-content:center;align-items:center;overflow-x:auto;padding-top:20px;">
+      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="overflow:visible;max-width:100%;">
+        <defs>
+          <marker id="arr-top-${aid}" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+            <path d="M0,0 L0,7 L10,3.5 z" fill="#333"/>
+          </marker>
+          <marker id="arr-bot-${aid}" markerWidth="10" markerHeight="10" refX="9" refY="3.5" orient="auto">
+            <path d="M0,0 L0,7 L10,3.5 z" fill="#333"/>
+          </marker>
+        </defs>
+
+        <!-- Fraction 1 -->
+        ${f1n}
+        <line x1="${f1x}" y1="${lineY}" x2="${f1x+bw}" y2="${lineY}" stroke="#111" stroke-width="5"/>
+        ${f1d}
+
+        <!-- ── FIX: = sign 1 centered between F1 and F2 ── -->
+        <text x="${(f1x + bw + f2x) / 2}" y="${lineY + 12}" text-anchor="middle" font-size="44" font-weight="bold" fill="#222">=</text>
+
+        <!-- TOP curved arrow F1 → F2 -->
+        <text x="${arr1MidX - 28}" y="10" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">${d.op1 || '×'}</text>
+        ${topLabel}
+        <path d="M ${f1x+bw+6} ${fy_num+20} Q ${arr1MidX} 5 ${f2x-6} ${fy_num+20}"
+              stroke="#333" stroke-width="2.5" fill="none"
+              marker-end="url(#arr-top-${aid})"/>
+
+        <!-- BOTTOM curved arrow F1 → F2 -->
+        <path d="M ${f1x+bw+6} ${fy_den+30} Q ${arr1MidX} ${H-5} ${f2x-6} ${fy_den+30}"
+              stroke="#333" stroke-width="2.5" fill="none"
+              marker-end="url(#arr-bot-${aid})"/>
+        <text x="${arr1MidX - 30}" y="${H -15}" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">${d.op1 || '×'}</text>
+        ${botLabel}
+
+        <!-- Fraction 2 -->
+        ${f2n}
+        <line x1="${f2x}" y1="${lineY}" x2="${f2x+bw}" y2="${lineY}" stroke="#111" stroke-width="5"/>
+        ${f2d}
+
+        <!-- ── FIX: = sign 2 centered between F2 and F3 ── -->
+        <text x="${(f2x + bw + f3x) / 2}" y="${lineY + 12}" text-anchor="middle" font-size="44" font-weight="bold" fill="#222">=</text>
+
+        <!-- Simplest Fraction (no arrows) -->
+       ${f3n}
+${f3line}
+${f3d}
+      </svg>
+    </div>`;
+}
+
+// ── Chain Fraction Check ──
+function handleChainFractionCheck() {
+    const q = data[currentIndex];
+    const feedback = document.getElementById('feedbackText');
+    const nextBtn = document.getElementById('nextBtn');
+    const checkBtn = document.querySelector('.checkBtn');
+    const pointSound = document.getElementById("points-sound");
+    const failSound = document.getElementById("fail");
+
+    const slots = q.chainFraction.slots || [];
+    let allCorrect = true;
+
+    slots.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isCorrect = el.value.trim().toLowerCase() === String(q.correct[i]).trim().toLowerCase();
+        if (!isCorrect) allCorrect = false;
+        styleInputBox(id, isCorrect);
+    });
+
+    if (allCorrect) {
+        pointSound.currentTime = 0; pointSound.play();
+        feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+        feedback.style.color = '#4CAF50';
+        slots.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+        if (checkBtn) checkBtn.style.display = 'none';
+        nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+        nextBtn.style.display = 'block';
+    } else {
+        failSound.currentTime = 0; failSound.play();
+        feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+        feedback.style.color = '#f44336';
+    }
+}
+
+        // ═══════════════════════════════════════════════════════════════════
+        // MAIN RENDER QUESTION — routes to correct renderer by type
+        // ═══════════════════════════════════════════════════════════════════
+        function renderQuestion() {
+            const questionContent = document.getElementById('questionContent');
+            const finalScreen = document.getElementById('finalScreen');
+            const questionButtons = document.getElementById('questionButtons');
+
+            if (currentIndex >= data.length) {
+                questionContent.style.display = 'none';
+                questionButtons.style.display = 'none';
+                finalScreen.style.display = 'flex';
+                return;
+            }
+
+            const q = data[currentIndex];
+            let html = '';
+
+            // ── 1. FRACTION DIAGRAM (File 1 style) ───────────────────────────
+            if (q.diagram) {
+                const hasImage = q.image ? true : false;
+                const sectionClass = hasImage ? 'inputMiddleSection' : 'inputMiddleSection no-image';
+                html += `<div class='${sectionClass}'>`;
+                if (q.image) html += `<div class="inputImageSection"><img src="${q.image}" alt="question" class="questionImg"/></div>`;
+                html += `<div class="inputQuestionSection">`;
+                let questionText = processQuestionContent(q.question);
+                let inputIndex = 0;
+                questionText = questionText.replace(/_____/g, () => `<input type="text" class="inline-input" id="input_${inputIndex++}" placeholder="" />`);
+                html += `<div class='questionText'>${questionText}</div>`;
+                html += `<div class="frac-diagram-wrapper">`;
+                html += buildDiagramHTML(q.diagram);
+                if (q.hcf && q.hcfId) {
+                    html += `<div style="display:flex;align-items:center;gap:10px;margin-top:50px;font-size:1.4em;font-weight:bold;">
+                        <span style="font-style:italic;">HCF =</span>
+                        <input type="text" id="${q.hcfId}" autocomplete="off"
+                            style="width:65px;height:44px;border:3px solid #444;border-radius:8px;font-size:1em;font-weight:bold;text-align:center;outline:none;"/>
+                    </div>`;
+                }
+                html += `</div></div></div>`;
+                html += `<div class='inputBottomSection'>
+                    <div class='inputFeedbackSection'><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class='inputButtonSection'>
+                        <button class="checkBtn" onclick="handleDiagramCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 2. INLINE INPUT with _____ (works for both files) ─────────────
+            else if (q.input && q.type !== "multiply-input") {
+                const hasImage = q.image ? true : false;
+                const sectionClass = hasImage ? 'inputMiddleSection' : 'inputMiddleSection no-image';
+                html += `<div class='${sectionClass}'>`;
+                if (q.image) html += `<div class="inputImageSection"><img src="${q.image}" alt="question" class="questionImg"/></div>`;
+                html += `<div class="inputQuestionSection">`;
+                let questionText = processQuestionContent(q.question);
+                let inputIndex = 0;
+                questionText = questionText.replace(/_____/g, () => `<input type="text" class="inline-input" id="input_${inputIndex++}" placeholder="" />`);
+                html += `<div class='questionText'>${questionText}</div>`;
+                html += `</div></div>`;
+                html += `<div class='inputBottomSection'>
+                    <div class='inputFeedbackSection'><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class='inputButtonSection'>
+                        <button class="checkBtn" onclick="handleInputCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+                setTimeout(() => {
+                    q.input.forEach((_, i) => {
+                        const f = document.getElementById(`input_${i}`);
+                        if (f) f.addEventListener("keyup", e => { if (e.key === "Enter") handleInputCheck(); });
+                    });
+                }, 50);
+            }
+
+            // ── 3. DROP-DOWN (File 2) ─────────────────────────────────────────
+            else if (q.type === "drop-down") {
+                let questionText = processQuestionContent(q.question);
+                let inputIndex = 0;
+                questionText = questionText.replace(/<drop>_____<\/drop>/, () => {
+                    const ops = q.operators.map(op => `<option value="${op}">${op}</option>`).join("");
+                    return `<select class="inline-input dropdown-input" id="input_${inputIndex++}"><option value="">--Select--</option>${ops}</select>`;
+                });
+                questionText = questionText.replace(/_____/g, () => `<input type="text" class="inline-input" id="input_${inputIndex++}" />`);
+                html += `<div class="questionText">${questionText}</div>`;
+                html += `<div class="inputBottomSection">
+                    <div class="inputFeedbackSection"><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class="inputButtonSection">
+                        <button class="checkBtn" onclick="handleDropDownCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 4. ADDITION / SUBTRACTION (File 2) ───────────────────────────
+            else if (q.type === "addition" || q.type === "subtraction") {
+                html += `<h3 class="questionText">${processQuestionContent(q.question)}</h3>`;
+                const qData = q.type === "subtraction" ? q.subtraction : q.addition;
+                const topLen = qData.top.length;
+                const resultLen = qData.result.length;
+                const extraCells = Math.max(0, resultLen - topLen);
+                html += `<div class="addition-wrapper"><table class="addition-table">`;
+                html += `<tr class="addition-carry"><td></td>`;
+                for (let i = 0; i < extraCells; i++) html += `<td></td>`;
+                const carryData = qData.carries || qData.borrows || [];
+                carryData.forEach((carry, i) => {
+                    if (carry === null) { html += `<td></td>`; return; }
+                    if (carry === "") { html += `<td><input type="text" class="addition-input" id="carry_${i}" /></td>`; return; }
+                    html += `<td class="addition-number">${carry}</td>`;
+                });
+                html += `</tr>`;
+                html += `<tr><td></td>`;
+                for (let i = 0; i < extraCells; i++) html += `<td></td>`;
+                qData.top.forEach((d, i) => {
+                    if (d === null) { html += `<td></td>`; return; }
+                    if (qData.top_empty && qData.top_empty[i] === "") { html += `<td><input type="text" class="addition-input" id="top_${i}" /></td>`; return; }
+                    html += `<td class="addition-number">${d}</td>`;
+                });
+                html += `</tr>`;
+                html += `<tr><td class="addition-plus">${q.type === "subtraction" ? "−" : "+"}</td>`;
+                for (let i = 0; i < extraCells; i++) html += `<td></td>`;
+                qData.bottom.forEach((d, i) => {
+                    if (d === null) { html += `<td></td>`; return; }
+                    if (qData.bottom_empty && qData.bottom_empty[i] === "") { html += `<td><input type="text" class="addition-input" id="bottom_${i}" /></td>`; return; }
+                    html += `<td class="addition-number">${d}</td>`;
+                });
+                html += `</tr>`;
+                html += `<tr class="addition-line"><td colspan="${topLen + extraCells + 1}"></td></tr>`;
+                html += `<tr class="addition-answer"><td></td>`;
+                qData.result.forEach((d, i) => {
+                    if (d === null) { html += `<td></td>`; return; }
+                    if (qData.result_empty && qData.result_empty[i] === "") { html += `<td><input type="text" class="addition-input" id="result_${i}" /></td>`; return; }
+                    html += `<td class="addition-number">${d}</td>`;
+                });
+                const emptyRight = Math.max(0, topLen - qData.result.length);
+                for (let i = 0; i < emptyRight; i++) html += `<td></td>`;
+                html += `</tr></table></div>`;
+                html += `<div class="inputBottomSection">
+                    <div class="inputFeedbackSection"><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class="inputButtonSection">
+                        <button class="checkBtn" onclick="handleAdditionCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 5. MULTIPLY-INPUT (File 2) ────────────────────────────────────
+            else if (q.type === "multiply-input") {
+                html += `<h3 class="questionText">${processQuestionContent(q.question)}</h3>`;
+                const m = q.multiply;
+                const top = m.top || [], bottom = m.bottom || [], carry = m.carry || [], result = m.result || [], partials = m.partials || [];
+                const hasPartials = partials.length > 0;
+                const maxCols = Math.max(carry.length, top.length, bottom.length + 1, result.length, ...(hasPartials ? partials.map(p => p.length + 1) : [0]));
+                let inputIndex = 0;
+                html += `<div style="display:flex;justify-content:center;margin-bottom:30px;"><table class="multiply-table">`;
+                if (carry.length) {
+                    html += `<tr>`;
+                    for (let i = maxCols - carry.length; i > 0; i--) html += `<td></td>`;
+                    carry.forEach(c => {
+                        if (c === null) html += `<td></td>`;
+                        else if (c === "") html += `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="carry" /></td>`;
+                        else html += `<td class="addition-number">${c}</td>`;
+                    });
+                    html += `</tr>`;
+                }
+                html += `<tr>`;
+                for (let i = maxCols - top.length; i > 0; i--) html += `<td></td>`;
+                top.forEach(d => { html += d === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="top" /></td>` : `<td class="addition-number">${d}</td>`; });
+                html += `</tr><tr>`;
+                for (let i = maxCols - bottom.length - 1; i > 0; i--) html += `<td></td>`;
+                html += `<td class="multiply-operator">×</td>`;
+                bottom.forEach(d => { html += d === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="bottom" /></td>` : `<td class="addition-number">${d}</td>`; });
+                html += `</tr>`;
+                if (hasPartials) html += `<tr class="multiply-line"><td style='height:5px' colspan="${maxCols}"></td></tr>`;
+                partials.forEach((row, r) => {
+                    html += `<tr>`;
+                    for (let i = maxCols - row.length - 1; i > 0; i--) html += `<td></td>`;
+                    html += `<td class="multiply-plus">${r > 0 ? "+" : ""}</td>`;
+                    row.forEach(v => { html += v === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="partial" data-row="${r}" /></td>` : `<td class="addition-number">${v}</td>`; });
+                    html += `</tr>`;
+                });
+                html += `<tr class="multiply-result-line"><td style='height:5px' colspan="${maxCols}"></td></tr><tr>`;
+                for (let i = maxCols - result.length; i > 0; i--) html += `<td></td>`;
+                result.forEach(v => { html += v === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="result" /></td>` : `<td class="addition-number">${v}</td>`; });
+                html += `</tr></table></div>`;
+                let inputText = q.inputQuestion;
+                let inlineIndex = 0;
+                inputText = inputText.replace(/_____/g, () => `<input type="text" class="inline-input" id="input_${inlineIndex++}" placeholder="" />`);
+                html += `<div style="font-size:1.3em;line-height:2.5em;text-align:center;">${inputText}</div>`;
+                html += `<div class="inputBottomSection">
+                    <div class="inputFeedbackSection"><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class="inputButtonSection">
+                        <button class="checkBtn" onclick="handleMultiplyInputCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 6. MULTIPLY (File 2) ──────────────────────────────────────────
+            else if (q.type === "multiply") {
+                html += `<h3 class="questionText">${processQuestionContent(q.question)}</h3>`;
+                const m = q.multiply;
+                const top = m.top || [], bottom = m.bottom || [], carry = m.carry || [], place = m.place || [], partials = m.partials || [], result = m.result || [];
+                const hasPartials = partials.length > 0;
+                const maxCols = Math.max(carry.length, place.length, top.length, bottom.length + 1, result.length, ...partials.map(p => p.length + 1));
+                let inputIndex = 0;
+                html += `<div class="multiply-wrapper"><table class="multiply-table">`;
+                if (carry.length) {
+                    html += `<tr>`;
+                    for (let i = maxCols - carry.length; i > 0; i--) html += `<td></td>`;
+                    carry.forEach(c => { html += c === "" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="carry" /></td>` : c === null ? `<td></td>` : `<td class="addition-number">${c}</td>`; });
+                    html += `</tr>`;
+                }
+                if (place.length) {
+                    html += `<tr>`;
+                    for (let i = maxCols - place.length; i > 0; i--) html += `<td></td>`;
+                    place.forEach(p => html += `<td class="addition-number">${p}</td>`);
+                    html += `</tr>`;
+                }
+                html += `<tr>`;
+                for (let i = maxCols - top.length; i > 0; i--) html += `<td></td>`;
+                top.forEach(d => { html += d === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="top" /></td>` : `<td class="addition-number">${d}</td>`; });
+                html += `</tr><tr>`;
+                for (let i = maxCols - bottom.length - 1; i > 0; i--) html += `<td></td>`;
+                html += `<td class="multiply-operator">×</td>`;
+                bottom.forEach(d => { html += d === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="bottom" /></td>` : `<td class="addition-number">${d}</td>`; });
+                html += `</tr>`;
+                if (hasPartials) html += `<tr class="multiply-line"><td style='height:5px' colspan="${maxCols}"></td></tr>`;
+                partials.forEach((row, r) => {
+                    html += `<tr>`;
+                    for (let i = maxCols - row.length - 1; i > 0; i--) html += `<td></td>`;
+                    html += `<td class="multiply-plus">${r > 0 ? "+" : ""}</td>`;
+                    row.forEach(v => { html += v === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="partial" data-row="${r}" /></td>` : `<td class="addition-number">${v}</td>`; });
+                    html += `</tr>`;
+                });
+                html += `<tr class="multiply-result-line"><td style='height:5px' colspan="${maxCols}"></td></tr><tr>`;
+                for (let i = maxCols - result.length; i > 0; i--) html += `<td></td>`;
+                result.forEach(v => { html += v === "_" ? `<td><input class="addition-input mul-input" data-index="${inputIndex++}" data-type="result" /></td>` : `<td class="addition-number">${v}</td>`; });
+                html += `</tr></table></div>`;
+                html += `<div class="inputBottomSection">
+                    <div class="inputFeedbackSection"><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class="inputButtonSection">
+                        <button class="checkBtn" onclick="handleMultiplyCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 7. DIVISION (File 2) ──────────────────────────────────────────
+            else if (q.type === "division") {
+                html += `<h3 class="questionText">${processQuestionContent(q.question)}</h3>`;
+                const { divisor, dividend, quotient, steps } = q.division;
+                let inputIndex = 0;
+                const decPositions = dividend.reduce((acc, ch, i) => { if (ch === '.') acc.push(i); return acc; }, []);
+                const digitColMap = dividend.reduce((acc, ch, i) => { if (ch !== '.') acc.push(i); return acc; }, []);
+                const totalCols = 3 + divisor.length + dividend.length;
+                html += `<div class="multiply-wrapper"><table class="multiply-table division-table">`;
+                html += `<tr class="quotient-row">`;
+                for (let i = 0; i <= divisor.length; i++) html += `<td class="spacer-cell"></td>`;
+                quotient.forEach((ch, qi) => {
+                    if (ch === '.') {
+                        html += `<td class="div-dec-col"><input class="addition-input div-dec-input" id="div_${inputIndex++}" style="width:28px;height:36px;font-size:1em;" /></td>`;
+                    } else {
+                        html += `<td class="number-cell ${qi === 0 ? 'quotient-start' : ''}"><input class="addition-input" id="div_${inputIndex++}" /></td>`;
+                    }
+                });
+                const quotientColCount = quotient.length, dividendColCount = dividend.length;
+                for (let i = quotientColCount; i < dividendColCount; i++) html += `<td class="spacer-cell"></td>`;
+                html += `</tr>`;
+                html += `<tr><td class="division-symbol"></td>`;
+                html += `<td style='border-bottom:3px solid black !important' class="addition-number divisor-cell" colspan="${divisor.length}">${divisor.join("")}</td>`;
+                dividend.forEach((d, i) => {
+                    if (d === '.') html += `<td class="div-dec-col ${i === 0 ? 'first-dividend' : ''}" style='border-top:3px solid black !important'>${d}</td>`;
+                    else html += `<td style='border-top:3px solid black !important' class="addition-number ${i === 0 ? 'first-dividend' : ''}">${d}</td>`;
+                });
+                html += `</tr>`;
+                steps.forEach((step) => {
+                    const subDigitOff    = step.subOffset    !== undefined ? step.subOffset    : (step.offset !== undefined ? step.offset : 0);
+                    const resultDigitOff = step.resultOffset !== undefined ? step.resultOffset : subDigitOff;
+                    const subArr    = step.sub  || step.top  || [];
+                    const resArr    = step.result || [];
+                    const subColOff    = subDigitOff < digitColMap.length ? digitColMap[subDigitOff] : digitColMap.length;
+                    const resultColOff = resultDigitOff < digitColMap.length ? digitColMap[resultDigitOff] : digitColMap.length;
+                    html += `<tr><td class="spacer-cell"></td>`;
+                    for (let i = 0; i < subColOff; i++) html += decPositions.includes(i) ? `<td class="div-dec-col spacer-cell"></td>` : `<td class="spacer-cell"></td>`;
+                    html += `<td class="minus-sign">−</td>`;
+                    let curDividendCol = subColOff;
+                    subArr.forEach(() => {
+                        while (decPositions.includes(curDividendCol)) { html += `<td class="div-dec-col spacer-cell"></td>`; curDividendCol++; }
+                        html += `<td class="number-cell"><input class="addition-input" id="div_${inputIndex++}" /></td>`;
+                        curDividendCol++;
+                    });
+                    while (curDividendCol < dividend.length) { html += decPositions.includes(curDividendCol) ? `<td class="div-dec-col spacer-cell"></td>` : `<td class="spacer-cell"></td>`; curDividendCol++; }
+                    html += `</tr>`;
+                    html += `<tr class="division-subtract-line">`;
+for (let i = 0; i < totalCols; i++) {
+    html += `<td style="height:2px;padding:0;border-top:2px solid #000 !important;border-left:none !important;border-right:none !important;border-bottom:none !important;"></td>`;
+}
+html += `</tr>`;
+                    if (resArr.length > 0) {
+                        html += `<tr><td class="spacer-cell"></td>`;
+                        for (let i = 0; i < divisor.length; i++) html += `<td class="spacer-cell"></td>`;
+                        for (let i = 0; i < resultColOff; i++) html += decPositions.includes(i) ? `<td class="div-dec-col spacer-cell"></td>` : `<td class="spacer-cell"></td>`;
+                        let rCol = resultColOff;
+                        resArr.forEach(() => {
+                            while (decPositions.includes(rCol)) { html += `<td class="div-dec-col spacer-cell"></td>`; rCol++; }
+                            html += `<td class="number-cell"><input class="addition-input" id="div_${inputIndex++}" /></td>`;
+                            rCol++;
+                        });
+                        while (rCol < dividend.length) { html += decPositions.includes(rCol) ? `<td class="div-dec-col spacer-cell"></td>` : `<td class="spacer-cell"></td>`; rCol++; }
+                        html += `</tr>`;
+                    }
+                });
+                html += `</table></div>`;
+                if (q.quotientLabel !== undefined) {
+    html += `<div style="font-size:1.3em;margin:15px 0 5px 0;text-align:center;">
+        Quotient = <input type="text" class="inline-input" id="quotient_label_input" style="width:90px;" />
+    </div>`;
+}
+
+// ── Extra inputs below division ──
+if (q.extraInputs) {
+    let extraHTML = processQuestionContent(q.extraInputs.html);
+    let extraIndex = 0;
+    extraHTML = extraHTML.replace(/_____/g, () =>
+        `<input type="text" class="inline-input addition-input" id="extra_${extraIndex++}"
+            style="width:80px;vertical-align:middle;" />`
+    );
+    html += `<div style="font-size:1.2em;line-height:2.8em;margin:20px 10px 10px 10px;text-align:center;">${extraHTML}</div>`;
+}
+
+html += `<div class="inputBottomSection">
+                    <div class="inputFeedbackSection"><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class="inputButtonSection">
+                        <button class="checkBtn" onclick="handleDivisionCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 8. TABLE (File 2) ─────────────────────────────────────────────
+            else if (q.type === "table") {
+                html += `<h3 class="questionText">${processQuestionContent(q.question)}</h3>`;
+                const isArrayTitle = Array.isArray(q.table.title);
+                let titleInputIndex = 0, inputIndex = 0;
+                html += `<div class="table-question"><table class="custom-table"><thead>`;
+                html += `<tr class="table-title-row"><th colspan="2">`;
+                if (isArrayTitle) {
+                    q.table.title.forEach(part => { html += part === "_____" ? `<input type="text" class="table-title-input" id="title_input_${titleInputIndex++}" />` : `<span class="table-title-text">${part}</span>`; });
+                } else { html += `<span class="table-title-text">${q.table.title}</span>`; }
+                html += `</th></tr>`;
+                html += `<tr><th>${q.table.headers[0]}</th><th>${q.table.headers[1]}</th></tr></thead><tbody>`;
+                q.table.rows.forEach(row => {
+                    html += `<tr>`;
+                    row.forEach(cell => { html += cell === "_____" ? `<td><input type="text" id="input_${inputIndex++}" /></td>` : `<td>${cell}</td>`; });
+                    html += `</tr>`;
+                });
+                html += `</tbody></table></div>`;
+                html += `<div class='inputBottomSection'>
+                    <div class='inputFeedbackSection'><p class="feedbackText" id="feedbackText"></p></div>
+                    <div class='inputButtonSection'>
+                        <button class="checkBtn" onclick="handleInputtableCheck()">Submit</button>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                    </div>
+                </div>`;
+            }
+
+            // ── 9. MCQ / OPTIONS (both files) ─────────────────────────────────
+            // ── 9. CHAIN FRACTION ─────────────────────────────────────────────
+else if (q.type === "chain-fraction") {
+    html += `<h3 class='questionText'>${processQuestionContent(q.question)}</h3>`;
+    html += buildChainFractionHTML(q.chainFraction);
+    html += `<div class='inputBottomSection'>
+        <div class='inputFeedbackSection'><p class="feedbackText" id="feedbackText"></p></div>
+        <div class='inputButtonSection'>
+            <button class="checkBtn" onclick="handleChainFractionCheck()">Submit</button>
+            <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+        </div>
+    </div>`;
+}
+else if (q.type === "fraction-to-percent") {
+    html += `<h3 class='questionText'>${processQuestionContent(q.question)}</h3>`;
+    html += buildFractionToPercentHTML(q);
+    html += `<div class='inputBottomSection'>
+        <div class='inputFeedbackSection'><p class="feedbackText" id="feedbackText"></p></div>
+        <div class='inputButtonSection'>
+            <button class="checkBtn" onclick="handleFractionToPercentCheck()">Submit</button>
+            <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+        </div>
+    </div>`;
+}
+// ── 10. MCQ / OPTIONS ─────────────────────────────────────────────
+else if (q.options) {
+    let questionText = processQuestionContent(q.question);
+    html += `<h3 class='questionText'>${questionText}</h3>`;
+    html += `<div class='middleSection'>`;
+    if (q.image) html += `<div class="imageSection"><img src="${q.image}" alt="question" class="questionImg"/></div>`;
+    html += `<div class="optionsSection${!q.image ? ' full-width' : ''}">`;
+    const hasImages = q.options && q.options.some(opt => typeof opt === 'string' && /\.(png|jpe?g|svg)$/i.test(opt));
+    let gridClass = 'optionGrid';
+    if (hasImages) gridClass += ' has-images';
+    if (q.options.length === 1) gridClass += ' one-option';
+    else if (q.options.length === 3) gridClass += ' three-options';
+    html += `<div class="${gridClass}">`;
+    q.options.forEach((opt, idx) => {
+        const isImage = typeof opt === 'string' && /\.(png|jpe?g|svg)$/i.test(opt);
+        if (isImage) {
+            html += `<div class="imageOption optionChoice" data-index="${idx}"><img src="assets/${opt}" alt="option-${idx}"></div>`;
+        } else if (Array.isArray(opt)) {
+            const optHTML = opt.map(item => typeof item === "string" ? item : item.fraction ? renderFraction(item.fraction) : "").join("");
+            html += `<button class="optionBtn optionChoice" data-index="${idx}">${optHTML}</button>`;
+        } else if (typeof opt === "object" && opt.fraction) {
+            html += `<button class="optionBtn optionChoice" data-index="${idx}">${renderFraction(opt.fraction)}</button>`;
+        } else {
+            html += `<button class="optionBtn optionChoice" data-index="${idx}">${opt}</button>`;
+        }
+    });
+    html += `</div>`;
+    html += `<div style='display:flex'>
+        <div style='width:50%'><p class="feedbackText" id="feedbackText"></p></div>
+        <div style='width:50%'><button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button></div>
+    </div></div></div>`;
+}
+
+// ── FALLBACK ──────────────────────────────────────────────────────
+else {
+    html += `<p style="color:red;text-align:center;font-size:1.3em;">⚠️ Unknown question type for Q${q.questionNo}</p>`;
+}
+
+            questionContent.innerHTML = html;
+            document.querySelectorAll(".optionChoice").forEach(option => {
+                option.addEventListener("click", function () { handleOptionClick(parseInt(this.dataset.index)); });
+            });
+            questionContent.style.display = 'block';
+            finalScreen.style.display = 'none';
+            updateDropdownPlaceholderStyle();
+            renderButtons();
+            setTimeout(() => autoResizeInlineInputs(), 50);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        // CHECK HANDLERS
+        // ═══════════════════════════════════════════════════════════════════
+
+        // ── Diagram check (File 1 style) ──
+        function handleDiagramCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.querySelector('.checkBtn');
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            userInputs = [];
+            let pairs = [];
+            q.diagram.slots.forEach((id, i) => pairs.push([id, q.correct[i]]));
+            if (q.hcf && q.hcfId) pairs.push([q.hcfId, q.correct[q.diagram.slots.length]]);
+            pairs.forEach(([elId]) => {
+                const el = document.getElementById(elId);
+                userInputs.push(el ? el.value.trim().toLowerCase() : '');
+            });
+            let allCorrect = true;
+            pairs.forEach(([elId, correctAnswer], i) => {
+                const isCorrect = userInputs[i] === correctAnswer.trim().toLowerCase();
+                if (!isCorrect) allCorrect = false;
+                styleInputBox(elId, isCorrect);
+            });
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+                feedback.style.color = '#4CAF50';
+                pairs.forEach(([elId]) => { const el = document.getElementById(elId); if (el) el.disabled = true; });
+                if (checkBtn) checkBtn.style.display = 'none';
+                nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+                nextBtn.style.display = 'block';
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+                feedback.style.color = '#f44336';
+            }
+        }
+
+        // ── Inline input check ──
+        function handleInputCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.querySelector('.checkBtn');
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            userInputs = [];
+            let allCorrect = true;
+            for (let i = 0; i < q.input.length; i++) {
+                const inputElement = document.getElementById(`input_${i}`);
+                const userValue = inputElement.value.trim().toLowerCase();
+                userInputs.push(userValue);
+                const accepted = Array.isArray(q.correct[i]) ? q.correct[i] : [q.correct[i]];
+const correctAnswer = accepted.map(v => String(v).trim().toLowerCase());
+if (correctAnswer.includes(userValue)) {
+                    inputElement.classList.remove('incorrect'); inputElement.classList.add('correct');
+                } else {
+                    inputElement.classList.remove('correct'); inputElement.classList.add('incorrect'); allCorrect = false;
+                }
+            }
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+                feedback.style.color = '#4CAF50';
+                q.input.forEach((_, i) => { document.getElementById(`input_${i}`).disabled = true; });
+                checkBtn.style.display = 'none';
+                nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+                nextBtn.style.display = 'block';
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+                feedback.style.color = '#f44336';
+            }
+        }
+
+        // ── Addition / Subtraction check ──
+        function handleAdditionCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.querySelector('.checkBtn');
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            let allCorrect = true;
+            const qData = q.type === "subtraction" ? q.subtraction : q.addition;
+            if (q.type === "addition" && qData.top_empty && qData.bottom_empty) {
+                const userTop    = qData.top_empty.map((_, i) => { const el = document.getElementById(`top_${i}`); return el ? el.value.trim() : ""; });
+                const userBottom = qData.bottom_empty.map((_, i) => { const el = document.getElementById(`bottom_${i}`); return el ? el.value.trim() : ""; });
+                const normalTopMatch    = userTop.every((v, i) => v === qData.top[i]);
+                const normalBottomMatch = userBottom.every((v, i) => v === qData.bottom[i]);
+                const swappedTopMatch    = userTop.every((v, i) => v === qData.bottom[i]);
+                const swappedBottomMatch = userBottom.every((v, i) => v === qData.top[i]);
+                const isNormal  = normalTopMatch  && normalBottomMatch;
+                const isSwapped = swappedTopMatch && swappedBottomMatch;
+                qData.top_empty.forEach((_, i) => {
+                    const el = document.getElementById(`top_${i}`); if (!el) return;
+                    const ok = isNormal ? userTop[i] === qData.top[i] : isSwapped ? userTop[i] === qData.bottom[i] : false;
+                    el.classList.toggle('correct', ok); el.classList.toggle('incorrect', !ok); if (!ok) allCorrect = false;
+                });
+                qData.bottom_empty.forEach((_, i) => {
+                    const el = document.getElementById(`bottom_${i}`); if (!el) return;
+                    const ok = isNormal ? userBottom[i] === qData.bottom[i] : isSwapped ? userBottom[i] === qData.top[i] : false;
+                    el.classList.toggle('correct', ok); el.classList.toggle('incorrect', !ok); if (!ok) allCorrect = false;
+                });
+            } else {
+                if (qData.top_empty) qData.top_empty.forEach((_, i) => { const el = document.getElementById(`top_${i}`); if (!el) return; const ok = el.value.trim() === qData.top[i]; el.classList.toggle('correct', ok); el.classList.toggle('incorrect', !ok); if (!ok) allCorrect = false; });
+                if (qData.bottom_empty) qData.bottom_empty.forEach((_, i) => { const el = document.getElementById(`bottom_${i}`); if (!el) return; const ok = el.value.trim() === qData.bottom[i]; el.classList.toggle('correct', ok); el.classList.toggle('incorrect', !ok); if (!ok) allCorrect = false; });
+            }
+            if (qData.result_empty) qData.result_empty.forEach((_, i) => { const el = document.getElementById(`result_${i}`); if (!el) return; const ok = el.value.trim() === qData.result[i]; el.classList.toggle('correct', ok); el.classList.toggle('incorrect', !ok); if (!ok) allCorrect = false; });
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = "✅ Correct! Great job!"; feedback.style.color = "#4CAF50";
+                checkBtn.style.display = "none"; nextBtn.style.display = "block";
+                nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = "❌ Try again!"; feedback.style.color = "#f44336";
+            }
+        }
+
+        // ── Division check ──
+        function handleDivisionCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById("feedbackText");
+            const nextBtn = document.getElementById("nextBtn");
+            const checkBtn = document.querySelector(".checkBtn");
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            const quotientAnswers = q.division.quotient;
+            const answers = [
+                ...quotientAnswers,
+                ...q.division.steps.flatMap(s => [...(s.sub || s.top || []), ...(s.result ? s.result : [])])
+            ];
+
+            
+            let allCorrect = true;
+            if (q.extraInputs) {
+    q.extraInputs.correct.forEach((ans, i) => {
+        const el = document.getElementById(`extra_${i}`);
+        if (!el) return;
+        const accepted = Array.isArray(ans) ? ans : [ans];
+        const ok = accepted.map(v => String(v).trim().toLowerCase()).includes(el.value.trim().toLowerCase());
+        el.classList.toggle("correct", ok);
+        el.classList.toggle("incorrect", !ok);
+        if (!ok) allCorrect = false;
+    });
+}
+            answers.forEach((ans, i) => {
+                const input = document.getElementById(`div_${i}`); if (!input) return;
+                const ok = input.value.trim() === ans;
+                input.classList.toggle("correct", ok); input.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false;
+            });
+            if (q.quotientLabel !== undefined) {
+                const ql = document.getElementById("quotient_label_input");
+                if (ql) {
+                    const ok = ql.value.trim() === String(q.quotientLabel).trim();
+                    ql.classList.toggle("correct", ok); ql.classList.toggle("incorrect", !ok);
+                    if (!ok) allCorrect = false;
+                }
+            }
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = "✅ Correct! Well done!"; feedback.style.color = "#4CAF50";
+                answers.forEach((_, i) => { const el = document.getElementById(`div_${i}`); if (el) el.disabled = true; });
+                const ql = document.getElementById("quotient_label_input"); if (ql) ql.disabled = true;
+                if (q.extraInputs) {
+    q.extraInputs.correct.forEach((_, i) => {
+        const el = document.getElementById(`extra_${i}`);
+        if (el) el.disabled = true;
+    });
+}
+                checkBtn.style.display = "none"; nextBtn.style.display = "block";
+                nextBtn.innerText = currentIndex + 1 < data.length ? "Next" : "Finish";
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = "❌ Try again!"; feedback.style.color = "#f44336";
+            }
+        }
+
+        // ── Multiply-input check ──
+        function handleMultiplyInputCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById("feedbackText");
+            const nextBtn = document.getElementById("nextBtn");
+            const checkBtn = document.querySelector(".checkBtn");
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            let allCorrect = true;
+            const m = q.multiply;
+            const topAnswers = m.topAnswer || [], bottomAnswers = m.bottomAnswer || [], resultAnswers = m.resultAnswer || [], partialsAnswer = (m.partialsAnswer || []).flat();
+            let topI = 0, botI = 0, resI = 0, parI = 0;
+            document.querySelectorAll(".mul-input").forEach(input => {
+                const type = input.dataset.type; if (type === "carry") return;
+                let expected = "";
+                if (type === "top")     expected = topAnswers[topI++];
+                if (type === "bottom")  expected = bottomAnswers[botI++];
+                if (type === "partial") expected = partialsAnswer[parI++];
+                if (type === "result")  expected = resultAnswers[resI++];
+                const ok = input.value.trim() === expected;
+                input.classList.toggle("correct", ok); input.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false;
+            });
+            for (let i = 0; i < q.input.length; i++) {
+                const el = document.getElementById(`input_${i}`); if (!el) continue;
+                const ok = el.value.trim().toLowerCase() === q.correct[i].trim().toLowerCase();
+                el.classList.toggle("correct", ok); el.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false;
+            }
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = "✅ Correct! Great job!"; feedback.style.color = "#4CAF50";
+                checkBtn.style.display = "none"; nextBtn.style.display = "block";
+                nextBtn.innerText = currentIndex + 1 < data.length ? "Next" : "Finish";
+                document.querySelectorAll(".mul-input").forEach(i => i.disabled = true);
+                for (let i = 0; i < q.input.length; i++) { const el = document.getElementById(`input_${i}`); if (el) el.disabled = true; }
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = "❌ Try again!"; feedback.style.color = "#f44336";
+            }
+        }
+
+        // ── Multiply check ──
+        function handleMultiplyCheck() {
+            const q = data[currentIndex];
+            const m = q.multiply;
+            const inputs = document.querySelectorAll(".mul-input");
+            const feedback = document.getElementById("feedbackText");
+            const nextBtn = document.getElementById("nextBtn");
+            const checkBtn = document.querySelector(".checkBtn");
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            let allCorrect = true;
+            const topAnswers = m.topAnswer || [], bottomAnswers = m.bottomAnswer || [], resultAnswers = m.answer || [], partialAnswers = m.answers || [];
+            let topI = 0, botI = 0, resI = 0, parI = 0;
+            inputs.forEach(input => {
+                const type = input.dataset.type; if (type === "carry") return;
+                let expected = "";
+                if (type === "top")     expected = topAnswers[topI++];
+                if (type === "bottom")  expected = bottomAnswers[botI++];
+                if (type === "result")  expected = resultAnswers[resI++];
+                if (type === "partial") expected = partialAnswers[parI++];
+                const ok = input.value.trim() === expected;
+                input.classList.toggle("correct", ok); input.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false;
+            });
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = "✅ Correct! Great job!"; feedback.style.color = "#4CAF50";
+                checkBtn.style.display = "none"; nextBtn.style.display = "block";
+                nextBtn.innerText = currentIndex + 1 < data.length ? "Next" : "Finish";
+                inputs.forEach(i => i.disabled = true);
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = "❌ Try again!"; feedback.style.color = "#f44336";
+            }
+        }
+
+        // ── Table check ──
+        function handleInputtableCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.querySelector('.checkBtn');
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            let allCorrect = true, answerIndex = 0;
+            document.querySelectorAll(".table-title-input").forEach(input => {
+                const ok = input.value.trim() === String(q.correct[answerIndex]).trim();
+                input.classList.toggle("correct", ok); input.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false; answerIndex++;
+            });
+            document.querySelectorAll("td input:not(.table-title-input)").forEach(input => {
+                const ok = input.value.trim() === String(q.correct[answerIndex]).trim();
+                input.classList.toggle("correct", ok); input.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false; answerIndex++;
+            });
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`; feedback.style.color = '#4CAF50';
+                document.querySelectorAll(".custom-table input").forEach(inp => inp.disabled = true);
+                checkBtn.style.display = 'none';
+                nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+                nextBtn.style.display = 'block';
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`; feedback.style.color = '#f44336';
+            }
+        }
+
+        // ── Drop-down check ──
+        function handleDropDownCheck() {
+            const q = data[currentIndex];
+            const feedback = document.getElementById("feedbackText");
+            const nextBtn = document.getElementById("nextBtn");
+            const checkBtn = document.querySelector(".checkBtn");
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            let allCorrect = true;
+            q.correct.forEach((ans, i) => {
+                const input = document.getElementById(`input_${i}`); if (!input) return;
+                const userValue = input.value.trim(), correctValue = ans.trim();
+                const ok = input.tagName === "SELECT" ? (userValue !== "" && userValue === correctValue) : userValue === correctValue;
+                input.classList.toggle("correct", ok); input.classList.toggle("incorrect", !ok);
+                if (!ok) allCorrect = false;
+            });
+            if (allCorrect) {
+                pointSound.currentTime = 0; pointSound.play();
+                feedback.innerHTML = "✅ Correct! Great job!"; feedback.style.color = "#4CAF50";
+                q.correct.forEach((_, i) => { const el = document.getElementById(`input_${i}`); if (el) el.disabled = true; });
+                checkBtn.style.display = "none"; nextBtn.style.display = "block";
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                feedback.innerHTML = "❌ Try again!"; feedback.style.color = "#f44336";
+            }
+        }
+
+        // ── MCQ / Options ──
+        function handleOptionClick(index) {
+            const pointSound = document.getElementById("points-sound");
+            const failSound = document.getElementById("fail");
+            if (selectedAnswer !== null) return;
+            selectedAnswer = index;
+            const q = data[currentIndex];
+            const feedback = document.getElementById("feedbackText");
+            const nextBtn = document.getElementById("nextBtn");
+            const optionBtns = document.querySelectorAll(".optionBtn");
+            const imageOptions = document.querySelectorAll(".imageOption");
+            optionBtns.forEach(btn => btn.style.pointerEvents = "none");
+            imageOptions.forEach(opt => opt.style.pointerEvents = "none");
+            if (index === q.correct) {
+                pointSound.currentTime = 0; pointSound.play();
+                if (optionBtns[index]) optionBtns[index].classList.add("correct");
+                if (imageOptions[index]) imageOptions[index].classList.add("correct");
+                feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+                feedback.style.color = "#4CAF50";
+                nextBtn.innerText = currentIndex + 1 < data.length ? "Next" : "Finish";
+                nextBtn.style.display = "block";
+            } else {
+                failSound.currentTime = 0; failSound.play();
+                if (optionBtns[index]) optionBtns[index].classList.add("incorrect");
+                if (imageOptions[index]) imageOptions[index].classList.add("incorrect");
+                feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+                feedback.style.color = "#f44336";
+                optionBtns.forEach((btn, i) => { if (i !== index) btn.style.pointerEvents = "auto"; });
+                imageOptions.forEach((opt, i) => { if (i !== index) opt.style.pointerEvents = "auto"; });
+                selectedAnswer = null;
+            }
+        }
+
+        // ── Next ──
+        function handleNext() {
+            if (currentIndex + 1 < data.length) { currentIndex++; selectedAnswer = null; userInputs = []; renderQuestion(); }
+            else { currentIndex++; renderQuestion(); }
+        }
+    </script>
+</body>
+</html>
